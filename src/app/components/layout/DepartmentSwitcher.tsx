@@ -1,7 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Droplet, FlaskConical, Microscope, Layers, TestTube } from 'lucide-react';
 import { useDepartment } from '../../context/DepartmentContext';
-import { DEPT_ICONS } from '../../data/mockData';
+// Stable icons for the existing five mock departments.
+const DEPT_ICONS: Record<string, React.ReactNode> = {
+  haematology: <Droplet size={18} aria-hidden="true" />,
+  chemistry: <FlaskConical size={18} aria-hidden="true" />,
+  microbiology: <Microscope size={18} aria-hidden="true" />,
+  histopathology: <Layers size={18} aria-hidden="true" />,
+  bgs: <TestTube size={18} aria-hidden="true" />,
+};
 
 // DepartmentSwitcher: renders a desktop dropdown and a mobile bottom-sheet for bench switching.
 export function DepartmentSwitcher() {
