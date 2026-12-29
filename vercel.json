@@ -1,0 +1,1 @@
+{"outputDirectory":"dist","rewrites":[{"source":"/login","destination":"/index.html"},{"source":"/staff/:path*","destination":"/index.html"},{"source":"/supervisor/:path*","destination":"/index.html"},{"source":"/hod/:path*","destination":"/index.html"}]}
