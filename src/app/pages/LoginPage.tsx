@@ -15,15 +15,17 @@ const DEMO_USERS = [
   { email: 'ngozi@knowlab.ng', password: 'hod123', role: 'HOD', name: 'Dr. Ngozi Adeyemi', unit: 'Head of Department', color: '#dc2626', initials: 'NA' },
 ];
 
+const DEFAULT_DEMO = DEMO_USERS[0];
+
 export default function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState(DEFAULT_DEMO.email);
+  const [password, setPassword] = useState(DEFAULT_DEMO.password);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [detectedUser, setDetectedUser] = useState<null | { name: string; unit: string; role: string }>(null);
+  const [detectedUser, setDetectedUser] = useState<null | { name: string; unit: string; role: string }>({ name: DEFAULT_DEMO.name, unit: DEFAULT_DEMO.unit, role: DEFAULT_DEMO.role });
 
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value;
@@ -85,7 +87,7 @@ export default function LoginPage() {
         {/* Card */}
         <div className="bg-white rounded-[28px] border border-[#d3def5] shadow-[0px_12px_30px_0px_rgba(15,40,90,0.08)] p-8">
           <h1 className="text-[#11203b] font-semibold text-[26px] mb-1">Sign in to continue.</h1>
-          <p className="text-[#73839f] text-[14px] mb-6">Secure workspace sign in — your bench context loads automatically.</p>
+          <p className="text-[#73839f] text-[14px] mb-6">Demo account ready. Click Sign in to explore the workspace, or choose another demo role below.</p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Email */}
@@ -93,6 +95,7 @@ export default function LoginPage() {
               <label className="block text-[#11203b] font-medium text-[13px] mb-1.5">Work email</label>
               <input
                 type="email"
+                autoComplete="off"
                 value={email}
                 onChange={handleEmailChange}
                 placeholder="you@knowlab.ng"
@@ -121,6 +124,7 @@ export default function LoginPage() {
               <div className="relative">
                 <input
                   type={showPassword ? 'text' : 'password'}
+                  autoComplete="off"
                   value={password}
                   onChange={e => { setPassword(e.target.value); setError(''); }}
                   placeholder="Enter your password"
